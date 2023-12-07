@@ -6,8 +6,8 @@
 ![](https://sf.ezoiccdn.com/ezoimgfmt/www.probabilidadyestadistica.net/wp-content/uploads/2022/02/coeficiente-de-correlacion-de-pearson-300x300.png?ezimgfmt=ng:webp/ngcb1)
 
 Mide la relación lineal entre dos variables. Trata de cuantificar la dependencia lineal entre dos variables aleatorias cuantitativas. El valor del índice de correlación de Pearson está entre:
-*  - : la dependencia entre las dos variables es inversa.
-*  + : la dependencia entre las dos variables es directa.
+*  -1 : la dependencia entre las dos variables es inversa.
+*  +1 : la dependencia entre las dos variables es directa.
 *  Si el valor de la correlación  es nulo o muy próximo a cero, quiere decir que no existe una relación lineal entre las dos variable.
 
 ```scala
