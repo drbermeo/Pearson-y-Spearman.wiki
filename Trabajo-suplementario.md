@@ -554,3 +554,42 @@ correlacionPearson(tuits,mx,my) // LLamo a la funcion.
 
 ## El coeficiente de correlación de Spearman
 Evalúa la relación monótona entre dos variables. 
+
+![image](https://github.com/drbermeo/Pearson-y-Spearman/assets/20620067/2a9f84e0-85ab-4507-b766-07a2cd518c7d)
+
+Donde n es el número de casos y d es la diferencia de clasificación entre las dos variables.
+
+```scala
+// Coeficientes de correlación de Spearman.
+
+//La función rangos asigna rangos a cada valor basándose en cuántos valores son estrictamente menores que cada elemento en la lista.
+def rangos(data: List[Int]): List[Double] =
+  data.map(d =>
+      data.count(_ < d)//Cuenta cuantos elementos en data son menores a d
+        + 1) // Suma al resultado para que empiecen en 1
+    .map(_.toDouble) // Convierte cada rango calculado a double
+
+def Coeficientespearman(tuits: List[Tuits]): Double = {
+  // Uso la funcion rangos para extrar los rangos de las variables user_followers_count y user_friends_count de la  lista de tuits
+  val x = rangos(
+    tuits.map(_.user_followers_count)) // Contiene solo los valores de user_followers_count
+  val y = rangos(
+    tuits.map(_.user_friends_count)) // Contiene solo los valores de user_friends_count
+
+  // Diferencias al cuadrado entre los rangos de user_followers_count y user_friends_count para cada elemento en tu conjunto de datos.
+  val d = x.zip(y). // Combina las dos listas en una lista de tuplas.
+    map { case /*desestructurar cada tupla en sus componentes individuales.*/
+      (rx, ry)  // Par de rangos correspondientes en las listas x - y.
+       =>
+      math.pow(rx - ry, 2) // calcula la diferencia entre los rangos y la eleva al cuadrado
+    }
+  val sumatoriaD = d.sum //Sumatoria de todos los elementos de d
+  //Formula general:
+  1 - (6 * sumatoriaD) /
+    (tuits.length /* Se obtiene el tamañaño de los tuits*/ * (math.pow(tuits.length, 2) - 1))
+}
+
+val correlation = Coeficientespearman(tuits) // asigna el resultado de la llamada de la funcion
+
+```
+
